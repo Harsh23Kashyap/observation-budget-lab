@@ -1,0 +1,5 @@
+# Secondary midpoint reference stops at interval width
+
+The final protocol/code audit found that the shared stopping condition ends the binary-labelled reference once interval width is at most1/2048. Starting from width0.6, this occurs after11informativeupdates. Algorithm4in the paper uses a fixed ceil(2log2T)=22informativequota. The registered policy paragraph contains both a common width stop and a later binary-quota sentence; the implemented secondary reference therefore does not exactly follow that latter quota sentence or Algorithm4.
+
+All first-run results are preserved. The public interface calls this arm a **width-stopped midpoint reference**, not an exact binary-search reproduction. The independent validator checks its actual11-updatewidthstop. No rerun or outcome-based policy tuning is performed. The primary registered comparison is five-observation safe exploration versus ordinary safe exploration; neither arm uses the midpoint stopping quota, so that contrast and its saved interval are unchanged. Secondary midpoint comparisons must be interpreted under this deviation.

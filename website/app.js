@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id),names={binary:'Binary search',safe:'Safe exploration',majority5:'Five-observation majority'},colors={binary:'#b9abff',safe:'#ffbd7e',majority5:'#7be2bb'};
+const $=id=>document.getElementById(id),names={binary:'Midpoint reference',safe:'Safe exploration',majority5:'Five-observation majority'},colors={binary:'#b9abff',safe:'#ffbd7e',majority5:'#7be2bb'};
 let data,runs,mu=.25,alpha=.75,noise=.15,seed=0,arm='majority5',checkpoint=1,timer=null,request=0;
 const fmt=value=>value.toFixed(2);
 function buttons(id,values,current,action,label=String){$(id).replaceChildren();for(const value of values){const b=document.createElement('button');b.type='button';b.textContent=label(value);b.setAttribute('aria-pressed',value===current?'true':'false');b.onclick=()=>action(value);$(id).append(b);}}

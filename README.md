@@ -27,6 +27,10 @@ For a fresh execution use a new checkout, move `results` to a distinct reference
 
 Inspect36savedconditions,32seeds and3policies; step through16physical-roundcheckpoints; compare mean regret curves with exact endpoints; inspect recent informative updates; export a complete selected run and your local notes with scientific hashes. The site fetches one hash-checked condition at a time. Playback is user-triggered and finite; static stepping remains available.
 
+## Secondary reference deviation
+
+The binary-labelled saved arm stops at interval width1/2048after11informativeupdates, rather than Algorithm4’s fixed22-comparisonquota. The site labels it a width-stopped midpoint reference. [Implementation deviation](IMPLEMENTATION-DEVIATION.md) records this without changing the original outcomes. The primary majority-versus-safe comparison is unaffected.
+
 ## Source and limits
 
 [Official48-pagepaper](https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/3/796/files/2026/11/12331_Learning_to_Persuade_a_B.pdf), all text read including appendices/checklist. This is an independent binary implementation, not execution of the authors' code. No PDF or upstream code is vendored. The paper's no-noise theoretical guarantees do not cover our corrupt-observation condition. The majority rule is a fixed diagnostic, not an optimal noisy-feedback algorithm.
