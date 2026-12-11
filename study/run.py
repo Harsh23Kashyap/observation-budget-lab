@@ -34,8 +34,9 @@ def simulate(scenario,mu,alpha,noise,seed,arm):
  rng=random.Random(202612120000+scenario*1000+seed);policy=Policy(arm);q=mu+.4*(1-mu);vstar=mu+(q-mu)/alpha;oracle=mu/vstar;regret=0.;reward=0;highs=0;checkpoints=[]
  for t in range(1,T+1):
   state_u,signal_u,flip_u=rng.random(),rng.random(),rng.random()
-  m=policy.probe(t);v=mu+(q-mu)/m;high=state_u<mu or signal_u<mu*(1-v)/(v*(1-mu))
-  assert 0<=mu*(1-v)/(v*(1-mu))<=1
+  m=policy.probe(t);v=mu+(q-mu)/m;raw_high0=mu*(1-v)/(v*(1-mu))
+  assert -1e-12<=raw_high0<=1+1e-12
+  high0=max(0.,min(1.,raw_high0));high=state_u<mu or signal_u<high0
   actual=m<=alpha
   regret+=oracle-(mu/v if actual else 0.)
   if high:
