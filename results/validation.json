@@ -1,0 +1,9 @@
+{
+  "state": "pass",
+  "runs": 3456,
+  "physical_rounds_independently_replayed": 7077888,
+  "all_updates_rewards_regrets_intervals_curves_checked": true,
+  "bootstrap_draws_checked": 2000,
+  "runs_sha256": "27bd62340ebd8f0ed8c4617b32403097edd638cb72a673fb2cbcd2679dcef9d7",
+  "analysis_sha256": "08e8fdb8d02716b3192d30538755fae9027750a6a34bad4469ce4901d90ae2f6"
+}
